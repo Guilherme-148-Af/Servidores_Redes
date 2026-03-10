@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projeto de Rede Escolar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="page-bg"></div>
+
+  <header class="site-header">
+    <div class="container nav">
+      <div class="brand">
+        <span class="brand-badge">RE</span>
+        <div>
+          <strong>Rede Escolar</strong>
+          <small>Apresentação técnica do projeto</small>
+        </div>
+      </div>
+      <nav>
+        <a href="#inicio">Início</a>
+        <a href="#topologia">Topologia</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#wifi">WiFi</a>
+        <a href="#validacoes">Validações</a>
+        <a href="#crud">CRUD</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">Projeto Packet Tracer + Website</span>
+          <h1>Infraestrutura escolar com servidores, acesso web, e-mail, FTP, DHCP, DNS e redes WiFi segmentadas.</h1>
+          <p>
+            Este trabalho apresenta uma rede escolar simulada, organizada para suportar serviços essenciais de comunicação,
+            navegação, impressão e acesso sem fios. O site serve como vitrine de apresentação e inclui ainda uma área de
+            gestão de perguntas com CRUD em JavaScript e LocalStorage.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#topologia">Ver topologia</a>
+            <a class="btn btn-secondary" href="#crud">Abrir CRUD</a>
+          </div>
+          <div class="stats">
+            <article>
+              <strong>6+</strong>
+              <span>serviços de rede</span>
+            </article>
+            <article>
+              <strong>3</strong>
+              <span>SSIDs WiFi</span>
+            </article>
+            <article>
+              <strong>4</strong>
+              <span>perguntas iniciais</span>
+            </article>
+          </div>
+        </div>
+
+        <div class="hero-media reveal delay-1">
+          <img src="assets/topologia.png" alt="Topologia geral da rede escolar" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="topologia">
+      <div class="container">
+        <div class="section-title reveal">
+          <span class="eyebrow">Visão geral</span>
+          <h2>Topologia da rede</h2>
+          <p>
+            A topologia centraliza a comunicação em switches, integra servidores dedicados e distribui o acesso sem fios
+            por três perfis distintos: professores, alunos e convidados. O router faz o encaminhamento e atua como gateway.
+          </p>
+        </div>
+
+        <div class="featured-image reveal delay-1">
+          <img src="assets/topologia.png" alt="Topologia da rede no Packet Tracer" />
+        </div>
+
+        <div class="overview-grid">
+          <article class="info-card reveal">
+            <h3>Objetivo do trabalho</h3>
+            <p>
+              Simular uma infraestrutura funcional de rede escolar, demonstrando serviços de rede, controlo de acesso,
+              comunicação interna e testes básicos de conectividade.
+            </p>
+          </article>
+          <article class="info-card reveal delay-1">
+            <h3>Arquitetura</h3>
+            <p>
+              Estrutura baseada em um router, dois switches, vários servidores e terminais finais ligados por cabo e WiFi,
+              permitindo uma gestão organizada e fácil demonstração prática.
+            </p>
+          </article>
+          <article class="info-card reveal delay-2">
+            <h3>Funcionamento</h3>
+            <p>
+              O DHCP distribui IPs automaticamente, o DNS resolve o nome do servidor web, o FTP gere ficheiros, o Email
+              suporta troca de mensagens e os access points garantem ligação sem fios por perfil de utilizador.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="servicos">
+      <div class="container">
+        <div class="section-title reveal">
+          <span class="eyebrow">Serviços configurados</span>
+          <h2>Servidores e validações do projeto</h2>
+          <p>
+            Cada serviço foi configurado e testado no Packet Tracer. As imagens abaixo mostram a parametrização principal
+            e o resultado do funcionamento da infraestrutura.
+          </p>
+        </div>
+
+        <div class="cards-grid services-grid">
+          <article class="service-card reveal">
+            <img src="assets/dhcp.png" alt="Configuração do serviço DHCP" />
+            <div>
+              <h3>DHCP</h3>
+              <p>Distribuição automática de endereços na rede 192.168.4.0/24, com gateway 192.168.4.3 e DNS 192.168.4.2.</p>
+            </div>
+          </article>
+
+          <article class="service-card reveal delay-1">
+            <img src="assets/dns.png" alt="Configuração do serviço DNS" />
+            <div>
+              <h3>DNS</h3>
+              <p>Resolução do nome <strong>web</strong> para o endereço <strong>192.168.4.5</strong>, permitindo acesso mais intuitivo ao site institucional.</p>
+            </div>
+          </article>
+
+          <article class="service-card reveal delay-2">
+            <img src="assets/ftp.png" alt="Configuração do serviço FTP" />
+            <div>
+              <h3>FTP</h3>
+              <p>Gestão de utilizadores e permissões de leitura, escrita, listagem, remoção e renomeação de ficheiros.</p>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <img src="assets/web.png" alt="Acesso ao servidor web" />
+            <div>
+              <h3>Web</h3>
+              <p>Disponibilização de página institucional acessível no navegador através do nome configurado no DNS.</p>
+            </div>
+          </article>
+
+          <article class="service-card reveal delay-1">
+            <img src="assets/email1.png" alt="Receção de e-mail no PC1" />
+            <div>
+              <h3>Email — mensagem recebida</h3>
+              <p>Demonstração da troca de mensagens entre utilizadores da rede, comprovando o funcionamento do serviço de correio.</p>
+            </div>
+          </article>
+
+          <article class="service-card reveal delay-2">
+            <img src="assets/email2.png" alt="Resposta a e-mail no PC0" />
+            <div>
+              <h3>Email — resposta</h3>
+              <p>Confirmação da comunicação bidirecional entre estações, validando envio e receção no ambiente configurado.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="perguntas-trabalho" id="perguntas-trabalho">
+  <div class="container">
+    <div class="section-heading section-heading-center">
+      <span class="section-badge">Questionário</span>
+      <h2>Perguntas sobre o Projeto de Rede</h2>
+      <p>
+        Nesta secção apresentam-se algumas questões essenciais sobre a infraestrutura
+        implementada, permitindo explicar de forma clara os principais serviços e testes realizados.
+      </p>
+    </div>
+
+    <div class="perguntas-grid">
+      <article class="card-pergunta">
+        <h3>1. O que é o servidor DHCP e qual a sua função?</h3>
+        <p>
+          O servidor DHCP distribui automaticamente endereços IP aos dispositivos da rede.
+          Neste projeto ele atribui endereços da rede 192.168.4.0/24 começando em 192.168.4.16,
+          permitindo que os dispositivos obtenham configuração de rede automaticamente.
+        </p>
+      </article>
+
+      <article class="card-pergunta">
+        <h3>2. Qual a função do servidor DNS?</h3>
+        <p>
+          O servidor DNS traduz nomes de domínio em endereços IP. No projeto foi criado
+          um registo que associa o nome "web" ao endereço IP 192.168.4.5.
+        </p>
+      </article>
+
+      <article class="card-pergunta">
+        <h3>3. Porque existem três redes WiFi diferentes?</h3>
+        <p>
+          Foram criadas três redes WiFi separadas para aumentar a segurança e a organização:
+          WiFi_Professores, WiFi_Alunos e WiFi_Convidados. Cada rede possui autenticação
+          WPA2-PSK com encriptação AES.
+        </p>
+      </article>
+
+      <article class="card-pergunta">
+        <h3>4. Como foi testada a conectividade da rede?</h3>
+        <p>
+          Foram utilizados testes de ping, acesso ao servidor FTP e resolução DNS com nslookup
+          para confirmar que todos os dispositivos comunicam corretamente.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+    <section class="section" id="wifi">
+      <div class="container">
+        <div class="section-title reveal">
+          <span class="eyebrow">Acesso sem fios</span>
+          <h2>Separação por perfis de utilização</h2>
+          <p>
+            A rede WiFi foi segmentada em três SSIDs independentes, permitindo organizar o acesso e reforçar a gestão
+            de utilizadores dentro do ambiente escolar.
+          </p>
+        </div>
+
+        <div class="wifi-grid">
+          <article class="wifi-card reveal">
+            <img src="assets/wifi_professores.png" alt="Configuração da rede WiFi dos professores" />
+            <div class="wifi-copy">
+              <h3>WiFi_Professores</h3>
+              <p>SSID dedicado ao corpo docente, protegido com WPA2-PSK e encriptação AES.</p>
+            </div>
+          </article>
+
+          <article class="wifi-card reveal delay-1">
+            <img src="assets/wifi_alunos.png" alt="Configuração da rede WiFi dos alunos" />
+            <div class="wifi-copy">
+              <h3>WiFi_Alunos</h3>
+              <p>Rede reservada aos alunos, também com autenticação WPA2-PSK e segmentação lógica por perfil.</p>
+            </div>
+          </article>
+
+          <article class="wifi-card reveal delay-2">
+            <img src="assets/wifi_convidados.png" alt="Configuração da rede WiFi dos convidados" />
+            <div class="wifi-copy">
+              <h3>WiFi_Convidados</h3>
+              <p>Rede independente para visitantes, útil para isolar acessos externos do ambiente interno da escola.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="enderecamento">
+      <div class="container two-col">
+        <div class="reveal">
+          <span class="eyebrow">Planeamento</span>
+          <h2>Endereçamento IP do projeto</h2>
+          <p>
+            O esquema de endereçamento foi definido de forma clara para facilitar administração, testes e identificação
+            dos dispositivos na rede. Os servidores ficaram nos primeiros endereços e os clientes foram distribuídos a seguir.
+          </p>
+          <ul class="check-list">
+            <li>Rede principal: 192.168.4.0/24</li>
+            <li>Gateway: 192.168.4.3</li>
+            <li>DNS: 192.168.4.2</li>
+            <li>Servidor Web: 192.168.4.5</li>
+            <li>Clientes por DHCP a partir de 192.168.4.16</li>
+          </ul>
+        </div>
+        <div class="image-panel reveal delay-1">
+          <img src="assets/enderecamento.png" alt="Tabela de endereçamento IP" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="testes">
+      <div class="container two-col reverse">
+        <div class="image-panel reveal delay-1">
+          <img src="assets/testes.png" alt="Testes de conectividade bem-sucedidos" />
+        </div>
+        <div class="reveal">
+          <span class="eyebrow">Validação</span>
+          <h2>Testes de conectividade</h2>
+          <p>
+            Foram realizados testes ICMP entre vários dispositivos da rede, confirmando comunicação funcional entre hosts,
+            impressoras e equipamentos móveis. Os resultados demonstram que a topologia está operacional.
+          </p>
+          <ul class="check-list">
+            <li>Pings bem-sucedidos entre laptops e impressoras</li>
+            <li>Comunicação entre PCs e smartphones</li>
+            <li>Validação do encaminhamento interno</li>
+            <li>Confirmação prática do funcionamento global da rede</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section alt" id="validacoes">
+      <div class="container">
+        <div class="section-title reveal">
+          <span class="eyebrow">Comandos e provas práticas</span>
+          <h2>Validações adicionais da rede</h2>
+          <p>
+            Para além dos testes gráficos do simulador, foram recolhidas provas em linha de comandos para demonstrar
+            atribuição de endereço IP, conectividade, acesso ao servidor FTP e resolução de nomes por DNS.
+          </p>
+        </div>
+
+        <div class="cards-grid services-grid validation-grid">
+          <article class="service-card reveal">
+            <img src="assets/ipconfig_ping.png" alt="Comando ipconfig e teste ping a partir do PC" />
+            <div>
+              <h3>ipconfig + ping</h3>
+              <p>O PC recebeu o endereço <strong>192.168.4.16</strong>, máscara <strong>255.255.255.0</strong> e gateway <strong>192.168.4.3</strong>. Em seguida, o ping a <strong>192.168.4.22</strong> confirmou comunicação com perda de pacotes igual a <strong>0%</strong>.</p>
+            </div>
+          </article>
+
+          <article class="service-card reveal delay-1">
+            <img src="assets/ftp_nslookup.png" alt="Acesso FTP e comando nslookup" />
+            <div>
+              <h3>FTP + nslookup</h3>
+              <p>Os utilizadores <strong>admin</strong> e <strong>user</strong> autenticaram-se com sucesso no servidor <strong>192.168.4.4</strong>. O comando <strong>nslookup</strong> mostrou o DNS em <strong>192.168.4.2</strong>, validando a resolução de nomes na infraestrutura.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="crud">
+      <div class="container">
+        <div class="section-title reveal">
+          <span class="eyebrow">Módulo interactivo</span>
+          <h2>CRUD de perguntas do trabalho</h2>
+          <p>
+            Esta secção funciona diretamente no navegador, sem PHP, usando LocalStorage como base de dados simulada.
+            Podes criar, editar, apagar e consultar perguntas de apoio à apresentação.
+          </p>
+        </div>
+
+        <div class="crud-shell reveal delay-1">
+          <form id="questionForm" class="crud-form">
+            <div class="field-group">
+              <label for="questionInput">Pergunta</label>
+              <input id="questionInput" type="text" placeholder="Ex.: Qual é a função do servidor DNS?" maxlength="140" required />
+            </div>
+            <div class="field-group actions">
+              <button class="btn btn-primary" type="submit">Guardar pergunta</button>
+              <button class="btn btn-secondary" type="button" id="cancelEditBtn" hidden>Cancelar edição</button>
+            </div>
+          </form>
+
+          <div class="crud-toolbar">
+            <input type="search" id="searchInput" placeholder="Pesquisar pergunta..." />
+            <button class="btn btn-ghost" id="resetDataBtn" type="button">Repor 4 perguntas</button>
+          </div>
+
+          <div class="question-meta">
+            <span id="questionCount">0 perguntas</span>
+          </div>
+
+          <div id="questionList" class="question-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div>
+        <strong>Projeto de Rede Escolar</strong>
+        <p>Site demonstrativo em HTML, CSS e JavaScript para apresentação académica.</p>
+      </div>
+      <a href="#inicio" class="back-top">Voltar ao topo ↑</a>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
