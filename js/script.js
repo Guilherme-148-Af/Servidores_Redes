@@ -1,13 +1,12 @@
-let perguntas = JSON.parse(localStorage.getItem("perguntas")) || [
+const storageKey = "rede_escolar_perguntas";
 
-"Qual é o endereço IP do servidor DNS nesta rede?",
-"Qual é o gateway da rede 192.168.4.0?",
-"Qual protocolo é utilizado para transferência de ficheiros?",
-"Qual método de segurança foi utilizado nas redes WiFi?"
-
+const defaultQuestions = [
+  "Qual é o endereço IP do servidor DNS nesta rede?",
+  "Qual é o gateway da rede 192.168.4.0?",
+  "Qual protocolo é utilizado para transferência de ficheiros?",
+  "Qual método de segurança foi utilizado nas redes WiFi?"
 ];
 
-const storageKey = "rede_escolar_perguntas";
 let questions = JSON.parse(localStorage.getItem(storageKey)) || [...defaultQuestions];
 let editingIndex = null;
 
@@ -25,6 +24,7 @@ function saveQuestions() {
 
 function renderQuestions() {
   const term = searchInput.value.trim().toLowerCase();
+
   const filtered = questions
     .map((question, index) => ({ question, index }))
     .filter(item => item.question.toLowerCase().includes(term));
@@ -40,8 +40,8 @@ function renderQuestions() {
     <article class="question-item">
       <p><strong>Q${item.index + 1}.</strong> ${item.question}</p>
       <div class="question-actions">
-        <button class="btn btn-secondary" onclick="startEdit(${item.index})">Editar</button>
-        <button class="btn btn-danger" onclick="deleteQuestion(${item.index})">Apagar</button>
+        <button class="btn btn-secondary" type="button" onclick="startEdit(${item.index})">Editar</button>
+        <button class="btn btn-danger" type="button" onclick="deleteQuestion(${item.index})">Apagar</button>
       </div>
     </article>
   `).join("");
@@ -55,8 +55,8 @@ function resetForm() {
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
-  const value = input.value.trim();
 
+  const value = input.value.trim();
   if (!value) return;
 
   if (editingIndex === null) {
@@ -86,17 +86,25 @@ window.startEdit = function(index) {
   input.value = questions[index];
   input.focus();
   cancelEditBtn.hidden = false;
-  window.scrollTo({ top: document.getElementById("crud").offsetTop - 90, behavior: "smooth" });
+
+  window.scrollTo({
+    top: document.getElementById("crud").offsetTop - 90,
+    behavior: "smooth"
+  });
 };
 
 window.deleteQuestion = function(index) {
   questions.splice(index, 1);
   saveQuestions();
   renderQuestions();
-  if (editingIndex === index) resetForm();
+
+  if (editingIndex === index) {
+    resetForm();
+  }
 };
 
 const revealItems = document.querySelectorAll(".reveal");
+
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {

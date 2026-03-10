@@ -501,29 +501,10 @@ input::placeholder {
 }
 
 .perguntas-trabalho{
-padding:50px;
-background:#07111f;
-}
-
-.card-pergunta{
-background:rgb(16, 28, 50, 0.78);
-padding:20px;
-margin:20px auto;
-max-width:800px;
-border-radius:10px;
-box-shadow:0 5px 15px rgba(16, 28, 50, 0.78);
-}
-
-.perguntas-trabalho{
   padding: 110px 0;
   background:
     radial-gradient(circle at top center, rgba(81, 130, 255, 0.12), transparent 35%),
     linear-gradient(180deg, #030b18 0%, #061326 100%);
-}
-
-.container{
-  width: min(1120px, 90%);
-  margin: 0 auto;
 }
 
 .section-heading{
